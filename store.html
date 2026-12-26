@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Store — компьютерный магазин</title>
+<style>
+  :root{--bg:#160f33;--panel:#231a4a;--text:#f2efff;--cyan:#3ee6ff;--pink:#ff4fa3}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,sans-serif}
+  header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--bg);border-bottom:2px solid var(--pink)}
+  header b{font-size:20px}
+  main{max-width:900px;margin:auto;padding:0 20px}
+  h1{font-size:clamp(44px,13vw,90px);line-height:1;margin:48px 0 16px;color:var(--cyan);text-shadow:4px 4px 0 var(--pink)}
+  h2{margin-top:48px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .item{background:var(--panel);padding:18px;border-left:4px solid var(--cyan)}
+  .item h3{margin:0}
+  .price{font-size:24px;font-weight:700;margin:10px 0}
+  button,.btn{background:var(--cyan);color:var(--bg);border:0;padding:12px 18px;font:700 16px system-ui,sans-serif;text-decoration:none;display:inline-block;cursor:pointer}
+  footer{margin-top:48px;padding:24px 20px;background:var(--panel)}
+</style>
+</head>
+<body>
+<header>
+  <b>Cyber Store</b>
+  <span>Корзина: <span id="count">0</span> · <span id="sum">0</span> ₽</span>
+</header>
+<main>
+  <h1>Cyber<br>Store</h1>
+  <p>Игровые компьютеры, ноутбуки и периферия. Поможем подобрать под твои игры и бюджет.</p>
+  <a class="btn" href="#catalog">Смотреть товары</a>
+
+  <h2 id="catalog">Товары</h2>
+  <div class="grid">
+    <div class="item"><h3>Игровой ПК «Старт»</h3><p>Ryzen 5, RTX 4060, 16 ГБ</p><div class="price">79 990 ₽</div><button onclick="add(79990)">В корзину</button></div>
+    <div class="item"><h3>Игровой ПК «Про»</h3><p>Ryzen 7, RTX 5070, 32 ГБ</p><div class="price">149 990 ₽</div><button onclick="add(149990)">В корзину</button></div>
+    <div class="item"><h3>Ноутбук для учёбы</h3><p>15,6″, 16 ГБ, SSD 512 ГБ</p><div class="price">54 990 ₽</div><button onclick="add(54990)">В корзину</button></div>
+    <div class="item"><h3>Монитор 27″</h3><p>2560×1440, 165 Гц</p><div class="price">21 990 ₽</div><button onclick="add(21990)">В корзину</button></div>
+    <div class="item"><h3>Клавиатура</h3><p>Механическая, с подсветкой</p><div class="price">4 490 ₽</div><button onclick="add(4490)">В корзину</button></div>
+    <div class="item"><h3>Мышь</h3><p>Игровая, беспроводная</p><div class="price">2 990 ₽</div><button onclick="add(2990)">В корзину</button></div>
+  </div>
+
+  <h2>Услуги</h2>
+  <p>Сборка ПК, чистка от пыли, замена термопасты и установка программ.</p>
+</main>
+<footer>
+  <b>Контакты</b><br>
+  Адрес: впиши адрес магазина<br>
+  Телефон: впиши телефон магазина<br>
+  Часы работы: впиши часы работы
+</footer>
+<script>
+  let count = 0, sum = 0;
+  function add(price) {
+    count++;
+    sum += price;
+    document.getElementById("count").textContent = count;
+    document.getElementById("sum").textContent = sum.toLocaleString("ru-RU");
+  }
+</script>
+</body>
+</html>
